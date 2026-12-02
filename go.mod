@@ -8,7 +8,7 @@ require (
 	github.com/evmos/evmos/v14 v14.0.0
 	github.com/rs/zerolog v1.30.0
 	github.com/spf13/cobra v1.8.1
-	github.com/tessellated-io/fractal/core v0.23.6
+	github.com/tessellated-io/fractal/core v0.23.7
 	github.com/tessellated-io/healthchecks v0.0.3
 	github.com/tessellated-io/pickaxe v1.1.7
 	github.com/tessellated-io/router v0.0.5
