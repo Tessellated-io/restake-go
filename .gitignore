@@ -4,3 +4,4 @@ build/
 TODO
 .private-actions
 .DS_Store
+.claudeg
