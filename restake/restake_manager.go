@@ -235,7 +235,14 @@ func (rm *RestakeManager) runRestakeForNetwork(
 
 		// Send health check if enabled
 		if !strings.EqualFold(localConfiguration.HealthChecksPingKey, "") {
-			healthClient := health.NewHealthClient(rm.logger, localConfiguration.HealthChecksPingKey, true)
+			healthClient := health.NewHealthClient(
+				rm.logger,
+				localConfiguration.HealthChecksApiKey,
+				localConfiguration.HealthChecksPingKey,
+				true,
+				int(localConfiguration.RunIntervalSeconds),
+				600, /* grace period, 10 minutes */
+			)
 
 			if err == nil {
 				err = healthClient.SendSuccess(restakeChain.Name)
