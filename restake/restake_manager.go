@@ -241,7 +241,7 @@ func (rm *RestakeManager) runRestakeForNetwork(
 				localConfiguration.HealthChecksPingKey,
 				true,
 				int(localConfiguration.RunIntervalSeconds),
-				600, /* grace period, 1 hour */
+				600, /* grace period, 10 minutes */
 			)
 
 			if err == nil {
