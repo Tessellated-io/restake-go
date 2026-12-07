@@ -17,7 +17,7 @@ var initCmd = &cobra.Command{
 	Short: "Initialize a configuration directory",
 	Run: func(cmd *cobra.Command, args []string) {
 		logger := logger.With("configuration_directory", configurationDirectory)
-		logger.Info("initializing treasurer configuration directory")
+		logger.Info("initializing restake-go configuration directory")
 		// Create folder if needed
 		err := file.CreateDirectoryIfNeeded(configurationDirectory, logger)
 		if err != nil {
