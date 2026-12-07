@@ -6,11 +6,10 @@ require (
 	cosmossdk.io/math v1.1.2
 	github.com/cosmos/cosmos-sdk v0.55.1
 	github.com/evmos/evmos/v14 v14.0.0
-	github.com/rs/zerolog v1.30.0
 	github.com/spf13/cobra v1.8.1
 	github.com/tessellated-io/fractal/core v0.23.7
 	github.com/tessellated-io/healthchecks v0.0.6
-	github.com/tessellated-io/pickaxe v1.2.0
+	github.com/tessellated-io/pickaxe v1.2.4
 	github.com/tessellated-io/router v0.0.5
 	gopkg.in/yaml.v2 v2.4.0
 )
@@ -96,7 +95,6 @@ require (
 	github.com/libp2p/go-buffer-pool v0.1.0 // indirect
 	github.com/linxGnu/grocksdb v1.7.16 // indirect
 	github.com/magiconair/properties v1.8.7 // indirect
-	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
 	github.com/mimoo/StrobeGo v0.0.0-20210601165009-122bf33a46e0 // indirect
 	github.com/mitchellh/mapstructure v1.5.0 // indirect
