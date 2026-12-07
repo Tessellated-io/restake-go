@@ -137,8 +137,8 @@ func (rc *restakeClient) restake(ctx context.Context) ([]string, error) {
 		logger.Info("📬 sending a batch of messages")
 
 		txHash, err := rc.broadcaster.SignAndBroadcast(ctx, []sdk.Msg{batch})
-		logger = logger.With("tx_hash", txHash, "error", err)
-		logger.Debug("restake_client::got result from signAndBroadcast")
+		logger = logger.With("tx_hash", txHash)
+		logger.Debug("restake_client::got result from signAndBroadcast", "error", err)
 		if err != nil {
 			return nil, err
 		}
