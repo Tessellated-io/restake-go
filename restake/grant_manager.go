@@ -69,7 +69,7 @@ func (gm *grantManager) getRestakeDelegators(ctx context.Context, minimumReward 
 		if err != nil {
 			return nil, err
 		}
-		logger := gm.logger.With("delegator", delegatorAddress, "total_rewards", totalRewards.String(), "staking_token", gm.stakingDenom)
+		logger := logger.With("delegator", delegatorAddress, "total_rewards", totalRewards.String(), "staking_token", gm.stakingDenom)
 		logger.Debug("fetched delegation rewards")
 
 		// Determine if they are above the minimum
@@ -86,7 +86,7 @@ func (gm *grantManager) getRestakeDelegators(ctx context.Context, minimumReward 
 		restakeDelegators = append(restakeDelegators, restakeDelegator)
 	}
 
-	gm.logger.Debug("fetched valid grants above minimum", "eligible_delegators", len(restakeDelegators))
+	logger.Debug("fetched valid grants above minimum", "eligible_delegators", len(restakeDelegators), "denom", gm.stakingDenom)
 	return restakeDelegators, nil
 }
 

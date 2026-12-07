@@ -12,7 +12,6 @@ import (
 	"github.com/cosmos/cosmos-sdk/codec"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	txauth "github.com/cosmos/cosmos-sdk/x/auth/tx"
-	"github.com/rs/zerolog"
 
 	"github.com/tessellated-io/healthchecks/health"
 	"github.com/tessellated-io/pickaxe/arrays"
@@ -226,7 +225,7 @@ func (rm *RestakeManager) runRestakeForNetwork(
 		}
 
 		if err != nil {
-			logger.Error("restake failed with error", "chain_id", restakeChain.Name, "error", err)
+			logger.Error("restake failed with error", "error", err)
 		}
 
 		// Add results
@@ -453,17 +452,12 @@ func printResults(results RestakeResults, log *log.Logger) {
 	log.Info("Restake Results:")
 	for _, result := range results {
 		if result.err == nil {
-			txHashes := zerolog.Arr()
-			for _, txHash := range result.txHashes {
-				txHashes.Str(txHash)
-			}
-
 			msg := fmt.Sprintf("✅ %s: Success", result.network)
 			if len(result.txHashes) == 0 {
 				msg = fmt.Sprintf("%s | 😬 No transactions sent. The restake website may mark you as offline.", msg)
 			}
 
-			log.Info(msg, "tx_hashes", txHashes)
+			log.Info(msg, "tx_hashes", result.txHashes)
 		} else {
 			log.Error(fmt.Sprintf("❌ %s: Failure", result.network), "error", result.err)
 		}
