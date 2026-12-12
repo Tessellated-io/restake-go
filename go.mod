@@ -3,7 +3,7 @@ module github.com/tessellated-io/restake-go
 go 1.26.11
 
 require (
-	cosmossdk.io/math v1.1.2
+	cosmossdk.io/math v1.5.3
 	github.com/cosmos/cosmos-sdk v0.55.1
 	github.com/evmos/evmos/v14 v14.0.0
 	github.com/spf13/cobra v1.8.1
@@ -149,7 +149,7 @@ require (
 	gopkg.in/ini.v1 v1.67.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	pgregory.net/rapid v0.5.5 // indirect
-	sigs.k8s.io/yaml v1.3.0 // indirect
+	sigs.k8s.io/yaml v1.4.0 // indirect
 )
 
 // Below are the long-lived replace of the Cosmos SDK
