@@ -665,8 +665,8 @@ github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7 h1:epCh84lMvA70
 github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7/go.mod h1:q4W45IWZaF22tdD+VEXcAWRA037jwmWEB5VWYORlTpc=
 github.com/tendermint/go-amino v0.16.0 h1:GyhmgQKvqF82e2oZeuMSp9JTN0N09emoSZlb2lyGa2E=
 github.com/tendermint/go-amino v0.16.0/go.mod h1:TQU0M1i/ImAo+tYpZi73AU3V/dKeCoMC9Sphe2ZwGME=
-github.com/tessellated-io/fractal/core v0.23.8 h1:2uN0Cq2/w/Xhsyh0ytNZFyt04jZRtf++MBGG+uZVMLU=
-github.com/tessellated-io/fractal/core v0.23.8/go.mod h1:Wfe//WRtT+O3lCZ05gpij4eQ1re40WOL3RbpdNRgRbw=
+github.com/tessellated-io/fractal/core v0.23.9 h1:f/C+uokOdXXzXxhqpPEcrTzQ+IkPg058Su5STL8qEt0=
+github.com/tessellated-io/fractal/core v0.23.9/go.mod h1:Wfe//WRtT+O3lCZ05gpij4eQ1re40WOL3RbpdNRgRbw=
 github.com/tessellated-io/healthchecks v0.0.6 h1:9LrwvTS9AuD8BTJrFEkm39ntkGkTe4CQx++ZivaW5mg=
 github.com/tessellated-io/healthchecks v0.0.6/go.mod h1:0Tuw0u1SHYwOQA5SZ1Jk7gl2qA0oqyUfK7s2bH8tEco=
 github.com/tessellated-io/pickaxe v1.2.4 h1:LH/SQBYBkQDm+aIRDoxCrPqRQNs7CJHSSANN1b4qwyI=
