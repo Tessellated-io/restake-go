@@ -667,8 +667,8 @@ github.com/tendermint/go-amino v0.16.0 h1:GyhmgQKvqF82e2oZeuMSp9JTN0N09emoSZlb2l
 github.com/tendermint/go-amino v0.16.0/go.mod h1:TQU0M1i/ImAo+tYpZi73AU3V/dKeCoMC9Sphe2ZwGME=
 github.com/tessellated-io/fractal/core v0.23.12 h1:WVMSRuM7LTzwKDdGFipP9282XH2Qi2SKqhgeIkSdfos=
 github.com/tessellated-io/fractal/core v0.23.12/go.mod h1:gZ9DGIjUl7EZd2kotRThw9Vdh7k0alPmnas+1FtcqJ0=
-github.com/tessellated-io/healthchecks v0.0.8 h1:4SK8Dd2F+o/bexZKwWoIgY/kQEttoiRbM19OB0oRy7Y=
-github.com/tessellated-io/healthchecks v0.0.8/go.mod h1:wdKfFO7eCF+2YZBil5/ZO2GI6IqiPxCVoKUp0+CB9mk=
+github.com/tessellated-io/healthchecks v0.0.9 h1:o6i6jyJSqejdfnYVsw3rvRYJXmyznTrdBfkP765Zs1k=
+github.com/tessellated-io/healthchecks v0.0.9/go.mod h1:w7qu/AKsfzrqwcGMYxeGvtFu9uLJNpjIXJMovvavg2E=
 github.com/tessellated-io/pickaxe v1.2.5 h1:EaX56TwlbDfAxO5/1TWtj4b2Xb7xzfrz/zFMo9mlv2s=
 github.com/tessellated-io/pickaxe v1.2.5/go.mod h1:SNLlACFCM1KZnp60wqTcY0na+3n598r1g0ADqJ47Z7o=
 github.com/tessellated-io/router v0.0.5 h1:t6XXH4neABYljW4Nrf1u+orYXf1VUg249BwWMdbD3Bc=
