@@ -12,11 +12,11 @@ import (
 	authztypes "github.com/cosmos/cosmos-sdk/x/authz"
 	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
 
+	"github.com/tessellated-io/fractal/core/log"
 	"github.com/tessellated-io/pickaxe/arrays"
 	"github.com/tessellated-io/pickaxe/cosmos/rpc"
 	"github.com/tessellated-io/pickaxe/cosmos/tx"
 	"github.com/tessellated-io/pickaxe/crypto"
-	"github.com/tessellated-io/fractal/core/log"
 )
 
 // A restake client performs a one time restake
