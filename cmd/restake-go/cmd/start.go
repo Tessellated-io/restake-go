@@ -65,7 +65,7 @@ var startCmd = &cobra.Command{
 		}
 
 		// Build a metrics tracker
-		metricsTracker, err := coremetrics.NewPrometheusMetrics("doppler", []string{}, RestakeVersion, metricsPort, logger)
+		metricsTracker, err := coremetrics.NewPrometheusMetrics("restake", []string{}, RestakeVersion, metricsPort, logger)
 		if err != nil {
 			return fmt.Errorf("unable to create metrics tracker: %w", err)
 		}
