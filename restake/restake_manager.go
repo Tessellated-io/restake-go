@@ -98,7 +98,7 @@ func (rm *RestakeManager) Start(ctx context.Context) error {
 	nextRunTime := time.Now()
 
 	for {
-		rm.logger.Info("waiting for next run", "next_run_time", nextRunTime)
+		logger.Info("waiting for next run", "next_run_time", nextRunTime)
 		select {
 		case <-ctx.Done():
 			return ctx.Err()
@@ -111,10 +111,12 @@ func (rm *RestakeManager) Start(ctx context.Context) error {
 		// Calculate the run deadline
 		nextRunTime = time.Now().Add(localConfiguration.RunInterval())
 		deadlineContext, cancelFunc := context.WithDeadline(ctx, nextRunTime)
-		defer cancelFunc()
 
 		// Monitor balances
 		rm.runOnce(deadlineContext, localConfiguration)
+
+		// Cancel the context
+		cancelFunc()
 	}
 }
 

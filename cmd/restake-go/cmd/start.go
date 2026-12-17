@@ -18,8 +18,10 @@ import (
 	filerouter "github.com/tessellated-io/router/file"
 )
 
-var metricsPort uint16
-var cleanupTimeout time.Duration
+var (
+	metricsPort    uint16
+	cleanupTimeout time.Duration
+)
 
 // startCmd represents the start command
 var startCmd = &cobra.Command{
