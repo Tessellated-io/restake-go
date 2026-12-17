@@ -113,4 +113,5 @@ var startCmd = &cobra.Command{
 
 func init() {
 	startCmd.Flags().DurationVar(&cleanupTimeout, "cleanup-timeout", 30*time.Second, "timeout to use for shutting down application")
+	startCmd.Flags().Uint16Var(&metricsPort, "metrics-port", 0, "port to bind a metrics server, use 0 for a random unallocated port")
 }
