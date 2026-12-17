@@ -8,9 +8,9 @@ import (
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	authztypes "github.com/cosmos/cosmos-sdk/x/authz"
 
+	"github.com/tessellated-io/fractal/core/log"
 	"github.com/tessellated-io/pickaxe/arrays"
 	"github.com/tessellated-io/pickaxe/cosmos/rpc"
-	"github.com/tessellated-io/pickaxe/log"
 )
 
 // restakeDelegator defines data about a restake delegator using Restake

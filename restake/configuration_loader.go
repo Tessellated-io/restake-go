@@ -7,9 +7,9 @@ import (
 
 	"gopkg.in/yaml.v2"
 
+	"github.com/tessellated-io/fractal/core/log"
 	"github.com/tessellated-io/fractal/core/safeconv"
 	file "github.com/tessellated-io/pickaxe/config"
-	"github.com/tessellated-io/pickaxe/log"
 )
 
 const RestakeConfigFilename = "restake.yml"

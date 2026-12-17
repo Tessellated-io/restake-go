@@ -8,8 +8,8 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/tessellated-io/fractal/core/log"
 	"github.com/tessellated-io/pickaxe/config"
-	"github.com/tessellated-io/pickaxe/log"
 )
 
 const fileRouterConfigFilename = "chains.yml"
@@ -48,4 +48,8 @@ func Execute() {
 func init() {
 	rootCmd.PersistentFlags().StringVarP(&configurationDirectory, "config-directory", "c", "~/.restake", "Where to store Restake's configuration")
 	rootCmd.PersistentFlags().StringVarP(&rawLogLevel, "log-level", "l", "info", "Logging level")
+
+	rootCmd.AddCommand(startCmd)
+	rootCmd.AddCommand(initCmd)
+	rootCmd.AddCommand(versionCmd)
 }
