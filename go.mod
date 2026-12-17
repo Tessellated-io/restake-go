@@ -8,7 +8,7 @@ require (
 	github.com/evmos/evmos/v14 v14.0.0
 	github.com/spf13/cobra v1.8.1
 	github.com/tessellated-io/fractal/core v0.23.12
-	github.com/tessellated-io/healthchecks v0.0.9
+	github.com/tessellated-io/healthchecks v0.0.10
 	github.com/tessellated-io/pickaxe v1.3.4
 	github.com/tessellated-io/router v0.0.7
 	google.golang.org/grpc v1.85.0
