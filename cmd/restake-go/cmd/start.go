@@ -20,6 +20,7 @@ import (
 
 var (
 	metricsPort    uint16
+	connectionPool *coregrpc.ConnectionPool
 	cleanupTimeout time.Duration
 )
 
@@ -86,7 +87,7 @@ var startCmd = &cobra.Command{
 		dialOpts := []grpc.DialOption{}
 		dialerFactory := coremetrics.NewMetricsTrackingConnFactory(metricsTracker)
 		statsHandler := coremetrics.NewGrpcNetworkTrafficStatsHandler(metricsTracker, logger)
-		connectionPool := coregrpc.NewConnectionPool(dialerFactory, statsHandler, dialOpts, logger)
+		connectionPool = coregrpc.NewConnectionPool(dialerFactory, statsHandler, dialOpts, logger)
 
 		// Bundle up a Restake Manager
 		restakeManager, err := restake.NewRestakeManager(RestakeVersion, configurationLoader, connectionPool, logger, router, gasManager, true)
@@ -103,6 +104,10 @@ var startCmd = &cobra.Command{
 		// Run!
 		multiRunner := runner.NewMultiRunner("restake", runners, logger)
 		return multiRunner.Run(ctx)
+	},
+	PersistentPostRunE: func(cmd *cobra.Command, args []string) error {
+		connectionPool.Shutdown()
+		return nil
 	},
 }
 
