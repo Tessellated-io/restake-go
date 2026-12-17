@@ -13,13 +13,14 @@ import (
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	txauth "github.com/cosmos/cosmos-sdk/x/auth/tx"
 
+	coregrpc "github.com/tessellated-io/fractal/core/grpc"
+	"github.com/tessellated-io/fractal/core/log"
 	"github.com/tessellated-io/healthchecks/health"
 	"github.com/tessellated-io/pickaxe/arrays"
 	chainregistry "github.com/tessellated-io/pickaxe/cosmos/chain-registry"
 	"github.com/tessellated-io/pickaxe/cosmos/rpc"
 	"github.com/tessellated-io/pickaxe/cosmos/tx"
 	"github.com/tessellated-io/pickaxe/crypto"
-	"github.com/tessellated-io/fractal/core/log"
 	"github.com/tessellated-io/pickaxe/util"
 	routertypes "github.com/tessellated-io/router/types"
 )
@@ -34,10 +35,11 @@ type RestakeManager struct {
 	version string
 
 	// Core services
-	cdc         *codec.ProtoCodec
-	chainRouter routertypes.Router
-	gasManager  tx.GasManager
-	logger      *log.Logger
+	cdc            *codec.ProtoCodec
+	chainRouter    routertypes.Router
+	connectionPool *coregrpc.ConnectionPool
+	gasManager     tx.GasManager
+	logger         *log.Logger
 
 	// Restake services
 	configurationLoader *configurationLoader
@@ -49,6 +51,7 @@ func NewRestakeManager(
 	version string,
 
 	configurationLoader *configurationLoader,
+	connectionPool *coregrpc.ConnectionPool,
 	logger *log.Logger,
 
 	// NOTE: Chain router is injected from cmd so that we can hot swap if needed.
@@ -62,10 +65,11 @@ func NewRestakeManager(
 	restakeManager := &RestakeManager{
 		version: version,
 
-		cdc:         getCodec(),
-		chainRouter: chainRouter,
-		gasManager:  gasManager,
-		logger:      logger,
+		cdc:            getCodec(),
+		chainRouter:    chainRouter,
+		connectionPool: connectionPool,
+		gasManager:     gasManager,
+		logger:         logger,
 
 		configurationLoader: configurationLoader,
 
@@ -327,7 +331,7 @@ func (rm *RestakeManager) runRestakeForNetwork(
 
 	// Bind up an RPC Client with some retries
 	var rawRpcClient rpc.RpcClient
-	rawRpcClient, err = rpc.NewGrpcClient(grpcEndpoint, cdc, prefixedLogger)
+	rawRpcClient, err = rpc.NewGrpcClient(grpcEndpoint, rm.connectionPool, cdc, prefixedLogger)
 	if err != nil {
 		return
 	}
