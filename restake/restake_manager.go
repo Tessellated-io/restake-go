@@ -15,6 +15,8 @@ import (
 
 	coregrpc "github.com/tessellated-io/fractal/core/grpc"
 	"github.com/tessellated-io/fractal/core/log"
+	"github.com/tessellated-io/fractal/core/runner"
+	"github.com/tessellated-io/fractal/core/traceid"
 	"github.com/tessellated-io/healthchecks/health"
 	"github.com/tessellated-io/pickaxe/arrays"
 	chainregistry "github.com/tessellated-io/pickaxe/cosmos/chain-registry"
@@ -47,6 +49,8 @@ type RestakeManager struct {
 	debug_runSync bool
 }
 
+var _ runner.Task = (*RestakeManager)(nil)
+
 func NewRestakeManager(
 	version string,
 
@@ -69,7 +73,7 @@ func NewRestakeManager(
 		chainRouter:    chainRouter,
 		connectionPool: connectionPool,
 		gasManager:     gasManager,
-		logger:         logger,
+		logger:         logger.With("module", "restake_manager"),
 
 		configurationLoader: configurationLoader,
 
@@ -79,21 +83,26 @@ func NewRestakeManager(
 	return restakeManager, nil
 }
 
-func (rm *RestakeManager) Start(ctx context.Context) {
-	rm.logger.Debug("starting restake")
+// runner.Task
+
+func (rm *RestakeManager) Name() string {
+	return "restake_manager"
+}
+
+func (rm *RestakeManager) Start(ctx context.Context) error {
+	traceId := traceid.NewTraceId()
+	logger := rm.logger.With("trace_id", traceId)
+	logger.Debug("starting restake")
 
 	// Run immediately, initially.
 	nextRunTime := time.Now()
 
 	for {
-		// Sleep until the next run time.
-		timeToNextRun := time.Until(nextRunTime)
-		rm.logger.Info("waiting for next run", "next_run_time", nextRunTime, "time_to_next_run", timeToNextRun.String())
+		rm.logger.Info("waiting for next run", "next_run_time", nextRunTime)
 		select {
 		case <-ctx.Done():
-			return
-		case <-time.After(timeToNextRun):
-			// Intentional fall through
+			return ctx.Err()
+		case <-time.After(time.Until(nextRunTime)):
 		}
 
 		// Reload the config
@@ -102,14 +111,18 @@ func (rm *RestakeManager) Start(ctx context.Context) {
 		// Calculate the run deadline
 		nextRunTime = time.Now().Add(localConfiguration.RunInterval())
 		deadlineContext, cancelFunc := context.WithDeadline(ctx, nextRunTime)
+		defer cancelFunc()
 
 		// Monitor balances
 		rm.runOnce(deadlineContext, localConfiguration)
-
-		// Cancel the context.
-		cancelFunc()
 	}
 }
+
+func (rm *RestakeManager) Cleanup(ctx context.Context) error {
+	return nil
+}
+
+// Public API
 
 func (rm *RestakeManager) runOnce(ctx context.Context, localConfiguration *Configuration) {
 	var err error

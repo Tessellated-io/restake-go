@@ -5,18 +5,21 @@ package cmd
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/spf13/cobra"
 	"google.golang.org/grpc"
 
 	coregrpc "github.com/tessellated-io/fractal/core/grpc"
 	coremetrics "github.com/tessellated-io/fractal/core/metrics"
+	"github.com/tessellated-io/fractal/core/runner"
 	"github.com/tessellated-io/pickaxe/cosmos/tx"
 	"github.com/tessellated-io/restake-go/restake"
 	filerouter "github.com/tessellated-io/router/file"
 )
 
 var metricsPort uint16
+var cleanupTimeout time.Duration
 
 // startCmd represents the start command
 var startCmd = &cobra.Command{
@@ -34,6 +37,7 @@ var startCmd = &cobra.Command{
 		fmt.Println("")
 
 		ctx := cmd.Context()
+		runners := []runner.Runner{}
 
 		// Configuration loader
 		configurationLoader, err := restake.NewConfigurationLoader(configurationDirectory, logger)
@@ -69,13 +73,17 @@ var startCmd = &cobra.Command{
 		if err != nil {
 			return fmt.Errorf("unable to create metrics tracker: %w", err)
 		}
-		dialerFactory := coremetrics.NewMetricsTrackingConnFactory(metricsTracker)
-		statsHandler := coremetrics.NewGrpcNetworkTrafficStatsHandler(metricsTracker, logger)
 
-		// TODO: start the metrics tracker
+		metricsRunner, err := runner.NewRunnerWithTask(metricsTracker, cleanupTimeout, logger)
+		if err != nil {
+			return fmt.Errorf("unable to build metrics runner: %w", err)
+		}
+		runners = append(runners, metricsRunner)
 
 		// Create a connection pool
 		dialOpts := []grpc.DialOption{}
+		dialerFactory := coremetrics.NewMetricsTrackingConnFactory(metricsTracker)
+		statsHandler := coremetrics.NewGrpcNetworkTrafficStatsHandler(metricsTracker, logger)
 		connectionPool := coregrpc.NewConnectionPool(dialerFactory, statsHandler, dialOpts, logger)
 
 		// Bundle up a Restake Manager
@@ -84,12 +92,18 @@ var startCmd = &cobra.Command{
 			return fmt.Errorf("unable to create a restake manager: %w", err)
 		}
 
-		// Run!
-		restakeManager.Start(ctx)
+		restakeRunner, err := runner.NewRunnerWithTask(restakeManager, cleanupTimeout, logger)
+		if err != nil {
+			return fmt.Errorf("unable to build restake runner: %w", err)
+		}
+		runners = append(runners, restakeRunner)
 
-		return nil
+		// Run!
+		multiRunner := runner.NewMultiRunner("restake", runners, logger)
+		return multiRunner.Run(ctx)
 	},
 }
 
 func init() {
+	startCmd.Flags().DurationVar(&cleanupTimeout, "cleanup-timeout", 30*time.Second, "timeout to use for shutting down application")
 }
