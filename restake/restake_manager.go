@@ -2,6 +2,7 @@ package restake
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -266,8 +267,14 @@ func (rm *RestakeManager) runRestakeForNetwork(
 				600, /* grace period, 10 minutes */
 			)
 
+			// ctx is canceled when restake is shutting down. A chain that was cut off by that did not fail, so report nothing for it.
+			wasStoppedByShutdown := errors.Is(ctx.Err(), context.Canceled)
+
 			if err == nil {
 				err = healthClient.SendSuccess(restakeChain.Name)
+			} else if wasStoppedByShutdown {
+				logger.Info("not sending a healthchecks.io ping, the run was stopped by shutdown")
+				err = nil
 			} else {
 				err = healthClient.SendFailure(restakeChain.Name)
 			}
