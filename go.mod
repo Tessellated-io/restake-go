@@ -7,7 +7,7 @@ require (
 	github.com/cosmos/cosmos-sdk v0.55.1
 	github.com/evmos/evmos/v14 v14.0.0
 	github.com/spf13/cobra v1.8.1
-	github.com/tessellated-io/fractal/core v0.23.12
+	github.com/tessellated-io/fractal/core v0.23.13
 	github.com/tessellated-io/healthchecks v0.0.10
 	github.com/tessellated-io/pickaxe v1.3.4
 	github.com/tessellated-io/router v0.0.7
