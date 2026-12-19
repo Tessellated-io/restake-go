@@ -645,8 +645,8 @@ github.com/tessellated-io/healthchecks v0.0.11 h1:sqXGakpFwJk9veHZR93pU4k5tjTcSi
 github.com/tessellated-io/healthchecks v0.0.11/go.mod h1:QUeH2xLLXf3EhVMdbKNxiFJvzUmh3eSVfKj34ZS+Smw=
 github.com/tessellated-io/pickaxe v1.3.5 h1:qSOznCwxqkkDVBGf7lwuv0hTlr5c8GZ90gKdrElS8nw=
 github.com/tessellated-io/pickaxe v1.3.5/go.mod h1:YbrDXcyJzgrRb+eRSUf4qy28tXBvuf6ev7VmUmKph/A=
-github.com/tessellated-io/router v0.0.7 h1:0b8b6vvS7caheqavKRc0GdRt4MClWbjT3Hgd6vljYEM=
-github.com/tessellated-io/router v0.0.7/go.mod h1:zu4uKIXxzTSAKfQpQ6RwVw3nOQ2AWZ30kSFUCoPLdwc=
+github.com/tessellated-io/router v0.0.8 h1:OVL9ppgcMHgHTBqIV1+ndJtAfP1aZ4kPYFmdjBF8s7w=
+github.com/tessellated-io/router v0.0.8/go.mod h1:wd3eFlI3uJzgJMWya77CNbDNAJpyrRXP9VBOJ6Ke7zI=
 github.com/tidwall/btree v1.6.0 h1:LDZfKfQIBHGHWSwckhXI0RPSXzlo+KYdjK7FWSqOzzg=
 github.com/tidwall/btree v1.6.0/go.mod h1:twD9XRA5jj9VUQGELzDO4HPQTNJsoWWfYEL+EUQ2cKY=
 github.com/tidwall/gjson v1.14.2/go.mod h1:/wbyibRr2FHMks5tjHJ5F8dMZh3AcwJEMf5vlfC0lxk=
