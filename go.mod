@@ -10,7 +10,7 @@ require (
 	github.com/tessellated-io/fractal/core v0.23.13
 	github.com/tessellated-io/healthchecks v0.0.11
 	github.com/tessellated-io/pickaxe v1.3.5
-	github.com/tessellated-io/router v0.0.9
+	github.com/tessellated-io/router v0.0.10
 	google.golang.org/grpc v1.85.0
 	gopkg.in/yaml.v2 v2.4.0
 )
